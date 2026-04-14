@@ -1,0 +1,568 @@
+import { useState } from "react";
+ 
+const dataID = {
+  lang: "ID",
+  categories: [
+    {
+      id: "perkenalan",
+      label: "Perkenalan & Motivasi",
+      icon: "👤",
+      color: "#e879f9",
+      items: [
+        {
+          q: "Ceritakan tentang diri Anda.",
+          a: `"Saya adalah lulusan Psikologi dengan pengalaman praktis di bidang Human Resources, Talent Acquisition, dan People Development. Saya terbiasa menangani proses rekrutmen end-to-end, mulai dari sourcing, screening, hingga onboarding, dengan kontribusi lebih dari 20 hiring per tahun sekaligus meningkatkan akurasi tracking data hingga 25%. Saya juga menjalankan inisiatif people development secara freelance melalui Taraxacum.me, dengan 85%+ client goal completion rate.\n\nSaya percaya HR yang efektif adalah perpaduan antara data dan empati — dan itulah pendekatan yang selalu saya bawa. Saat ini saya sedang mencari peluang untuk berkontribusi lebih dalam di lingkungan yang lebih terstruktur dan berdampak."`,
+          tip: "Durasi: 90–120 detik. Jangan sebut semua pengalaman — pilih yang paling relevan dengan posisi yang dilamar."
+        },
+        {
+          q: "Mengapa Anda memilih karir di HR?",
+          a: `"Ketertarikan saya pada HR bermula dari psikologi industri & organisasi yang saya pelajari di kampus. Saya sadar bahwa setiap keputusan HR — dari siapa yang direkrut hingga bagaimana karyawan dikembangkan — berdampak langsung pada kehidupan manusia dan kesehatan organisasi.\n\nPengalaman saya sebagai People Development Facilitator memperkuat keyakinan ini: ketika saya membantu seseorang menemukan kejelasan karir atau melampaui hambatan psikologisnya, dampaknya nyata dan terukur. Di sisi rekrutmen, saya menikmati tantangan mencocokkan orang yang tepat dengan peran yang tepat — bukan hanya secara skill, tapi juga secara nilai dan potensi.\n\nBagi saya, HR bukan sekadar fungsi administratif — ini adalah fungsi strategis yang menentukan kualitas organisasi jangka panjang."`
+        },
+        {
+          q: "Mengapa Anda tertarik melamar di posisi/perusahaan ini?",
+          a: `Template yang bisa disesuaikan:\n\n"Saya tertarik dengan posisi ini karena selaras dengan trajectory karir saya di bidang [rekrutmen/people development/HR generalist]. Saya ingin membawa pengalaman saya dalam end-to-end recruitment dan people development ke lingkungan yang lebih terstruktur.\n\nAdapun alasan saya memilih [Nama Perusahaan] adalah karena [RISET DULU: sebutkan 1–2 hal spesifik — misalnya industri yang relevan, reputasi culture, program HR yang inovatif, atau nilai perusahaan yang aligned]. Saya percaya pengalaman saya di industri manufaktur (Prisha Kreasi) dan people development (Taraxacum.me) memberikan perspektif yang unik untuk berkontribusi di tim HR Anda."`,
+          tip: "Wajib riset perusahaan sebelum interview! Cek website, LinkedIn company page, Glassdoor, dan berita terbaru."
+        },
+        {
+          q: "Di mana Anda 5 tahun ke depan?",
+          a: `"Dalam 5 tahun ke depan, saya ingin berkembang menjadi HR Business Partner atau People Development Specialist yang mampu menghubungkan strategi bisnis dengan pengembangan SDM. Saya juga berencana untuk memperdalam kompetensi melalui sertifikasi profesional seperti CHRP atau PHRi.\n\nSaya tertarik untuk mengembangkan keahlian di bidang talent management, learning design, dan people analytics — area yang menurut saya akan semakin krusial seiring perkembangan bisnis. Saya percaya bahwa [nama perusahaan] adalah tempat yang tepat untuk mencapai milestone ini karena [alasan spesifik perusahaan]."`
+        }
+      ]
+    },
+    {
+      id: "pengalaman",
+      label: "Pengalaman Relevan",
+      icon: "💼",
+      color: "#38bdf8",
+      items: [
+        {
+          q: "Ceritakan pengalaman rekrutmen Anda.",
+          a: `"Pengalaman rekrutmen terkuat saya adalah di Prisha Kreasi (industri garmen) selama hampir 4 tahun, di mana saya menangani end-to-end recruitment — dari talent sourcing, candidate screening, koordinasi interview, hingga onboarding.\n\nBeberapa hal konkret yang saya capai:\n• Berkontribusi pada 20+ successful hires per tahun di lingkungan produksi yang high-volume dan fast-paced\n• Meningkatkan akurasi database kandidat dan HR documentation sebesar 25%\n• Memastikan 100% completeness dokumen onboarding\n\nSebelumnya di Akira Ltd., saya mengelola full-cycle recruitment untuk 7–10 karyawan dan berhasil mereduksi time-to-hire sebesar 20% melalui optimasi proses screening dan koordinasi yang lebih efisien.\n\nBackground psikologi saya sangat membantu dalam proses interview — saya terbiasa melakukan assessment perilaku dan membaca kandidat secara lebih holistik."`
+        },
+        {
+          q: "Ceritakan pengalaman people development Anda.",
+          a: `"Selain HR formal, saya menjalankan inisiatif people development secara mandiri melalui Taraxacum.me sejak 2021. Saya menangani 10–15 klien aktif per bulan dengan layanan coaching, Individual Development Plan (IDP), dan psychoeducation.\n\nHasilnya:\n• 85%+ client goal completion rate\n• 30% peningkatan visibilitas progres klien melalui sistem tracking yang saya desain sendiri\n• Feedback positif terkait peningkatan self-awareness dan kejelasan karir\n\nPengalaman ini mengajarkan saya bagaimana mendesain program pengembangan yang berpusat pada individu, mengukur efektivitasnya, dan melakukan adjustment berdasarkan data — skill yang langsung applicable untuk L&D atau people development di corporate setting."`
+        },
+        {
+          q: "Apa pencapaian terbaik Anda dalam karir HR?",
+          a: `STAR Method:\n\n"Pencapaian yang paling saya banggakan adalah ketika saya berhasil meningkatkan efisiensi proses rekrutmen di Akira Ltd. secara signifikan.\n\nSITUASI: Proses hiring waktu itu sangat lambat dan tidak terstruktur — banyak kandidat yang drop di tengah jalan tanpa follow-up yang baik.\n\nTUGAS: Saya diminta untuk memperbaiki alur rekrutmen dan meningkatkan kualitas hire.\n\nAKSI: Saya membuat ulang sistem tracking kandidat menggunakan spreadsheet terstruktur, standarisasi pertanyaan interview berbasis behavioral, dan memperbaiki alur komunikasi dengan kandidat.\n\nHASIL: Time-to-hire berkurang 20%, tingkat retensi karyawan baru meningkat, dan database kandidat menjadi lebih terorganisir dengan akurasi 25% lebih baik."`
+        },
+        {
+          q: "Ceritakan pengalaman paling buruk atau challenging yang pernah Anda hadapi.",
+          a: `STAR + Lesson Learned:\n\n"Pengalaman paling challenging adalah saat saya harus mengelola kebutuhan rekrutmen yang sangat tinggi di peak season garmen (Prisha Kreasi), sementara database kandidat yang ada terbatas dan timeline sangat mepet.\n\nSITUASI: Dibutuhkan 8–10 operator baru dalam waktu kurang dari 2 minggu untuk memenuhi order produksi.\n\nTINDAKAN: Saya proaktif ekspansi channel sourcing — koordinasi dengan komunitas lokal, referral karyawan eksisting, dan posting di platform yang lebih targeted. Saya juga percepat proses screening dengan membuat kriteria must-have vs nice-to-have yang lebih tajam.\n\nHASIL: Target terpenuhi dalam 10 hari, dengan kualitas kandidat yang tetap terjaga.\n\nPELAJARAN: Saya belajar pentingnya memiliki talent pipeline yang aktif bahkan di luar peak season, dan sejak itu saya mulai membangun database calon kandidat proaktif."`,
+          tip: "Selalu akhiri dengan lesson learned yang konkret — ini yang membedakan kandidat mature dari yang biasa."
+        },
+        {
+          q: "Anda memiliki pengalaman di luar HR (Teleperformance, Beautyfaar). Mengapa itu relevan?",
+          a: `"Pengalaman di Teleperformance justru memperkuat kompetensi HR saya dalam beberapa cara:\n\n• Stakeholder communication: Menangani 80–120+ interaksi per hari melatih saya untuk berkomunikasi efektif dengan berbagai tipe orang — skill yang krusial saat berinteraksi dengan kandidat, karyawan, dan hiring manager\n• Reporting & documentation: Membuat laporan harian/mingguan meningkatkan disiplin saya dalam data accuracy dan compliance tracking\n• Resiliensi: Lingkungan kerja yang high-pressure mengajarkan saya bagaimana maintain kualitas kerja di bawah tekanan\n\nSementara pengalaman di Beautyfaar memperdalam pemahaman saya tentang employer branding dan content strategy — area yang semakin relevan untuk modern recruitment dan talent attraction."`
+        }
+      ]
+    },
+    {
+      id: "behavioral",
+      label: "Behavioral & Situational",
+      icon: "⚡",
+      color: "#f59e0b",
+      items: [
+        {
+          q: "Bagaimana Anda menangani karyawan yang bermasalah?",
+          a: `"Pendekatan saya selalu berbasis empati dulu, prosedur kemudian — tapi keduanya harus berjalan bersamaan.\n\nLangkah saya:\n1. LISTEN & UNDERSTAND: Saya akan ajak bicara secara 1-on-1 dalam suasana yang aman dan tidak defensif. Cari tahu akar masalahnya — apakah personal, relasional, atau sistemik?\n2. DOKUMENTASI OBJEKTIF: Pastikan ada data konkret, bukan hanya persepsi. Ini penting untuk fairness dan perlindungan dua pihak.\n3. COACHING INFORMAL: Jika ini first offense atau penurunan performa, saya akan coba pendekatan coaching dulu — buat improvement plan yang jelas dan terukur.\n4. FORMAL PROCESS: Jika tidak ada perbaikan, jalankan proses SP sesuai Peraturan Perusahaan/PKB — dengan dokumentasi lengkap di setiap tahap.\n5. ESKALASI: Libatkan manajemen senior dan legal jika situasi melampaui kapasitas HR.\n\nBackground psikologi saya sangat membantu di sini — saya terlatih untuk tidak bereaksi dari asumsi, tapi dari observasi dan dialog yang terstruktur."`
+        },
+        {
+          q: "Bagaimana jika ada konflik antara kepentingan karyawan dan kebijakan perusahaan?",
+          a: `"Ini adalah situasi yang paling sering dihadapi HR dan tidak pernah hitam-putih.\n\nPendekatan saya: HR berada di posisi mediator, bukan eksekutor kebijakan semata. Saya akan:\n1. Pahami perspektif karyawan sepenuhnya — apa yang mereka butuhkan dan mengapa?\n2. Review kebijakan yang berlaku — apakah ada fleksibilitas atau exceptions yang dimungkinkan?\n3. Cari solusi tengah yang compliant tapi fair\n4. Jika regulasi perlu diperbarui, saya akan dokumentasikan kasusnya dan eskalasi ke manajemen dengan argumentasi berbasis data\n\nBackground konseling saya mengajarkan bahwa setiap konflik biasanya berakar pada kebutuhan yang tidak terpenuhi — dan HR yang baik adalah yang bisa mengidentifikasi kebutuhan itu dan meresponsnya secara sistematis."`,
+          tip: "Tunjukkan bahwa Anda tahu posisi HR adalah di tengah — bukan selalu berpihak pada manajemen."
+        },
+        {
+          q: "Jika diminta merekrut kandidat yang menurut Anda tidak qualified, tapi atasan memaksa, apa yang Anda lakukan?",
+          a: `"Saya akan tetap profesional dan menggunakan data sebagai basis diskusi, bukan opini semata.\n\nLangkah konkret:\n1. Saya dokumentasikan hasil assessment secara objektif — score psikotes, hasil interview, comparison dengan job requirements\n2. Presentasikan ke atasan secara profesional: 'Berdasarkan assessment, ada gap di [area spesifik] yang bisa berdampak pada [risiko konkret]'\n3. Tawarkan alternatif: probation yang lebih ketat, onboarding plan yang intensive, atau pertimbangkan kandidat lain\n4. Jika atasan tetap memutuskan untuk hire, saya akan commit pada keputusan itu dan fokus memaksimalkan potensi kandidat melalui onboarding dan development plan yang solid\n\nDokumentasi tetap saya jaga untuk perlindungan semua pihak."`
+        },
+        {
+          q: "Bagaimana cara Anda mengelola banyak pekerjaan sekaligus dengan deadline yang mepet?",
+          a: `"Saya terbiasa dengan environment multi-tasking — di Teleperformance saya handle 80–120 interaksi per hari sambil maintain documentation, dan di Prisha saya kelola rekrutmen volume tinggi paralel dengan HR admin.\n\nSistem saya:\n1. PRIORITAS BERBASIS DAMPAK: Dahulukan yang menyangkut compliance dan kesejahteraan karyawan (payroll, BPJS) — ini tidak bisa ditunda\n2. TOOLS TRACKING: Saya menggunakan kombinasi Notion/Trello untuk task management dan Google Sheets untuk tracking proses rekrutmen\n3. KOMUNIKASI PROAKTIF: Jika ada yang perlu adjustment deadline, saya komunikasikan lebih awal ke stakeholder — bukan saat sudah terlambat\n4. TEMPLATE & SOP: Saya selalu investasi waktu untuk membuat template standar di awal, agar eksekusi berulang jadi lebih cepat\n\nPengalaman saya menunjukkan bahwa efisiensi bukan tentang bekerja lebih cepat, tapi tentang sistem yang lebih baik."`,
+          tip: "Sebutkan tools spesifik yang kamu pakai — ini menunjukkan bahwa kamu action-oriented, bukan hanya teoritis."
+        }
+      ]
+    },
+    {
+      id: "teknis",
+      label: "Pengetahuan Teknis HR",
+      icon: "📚",
+      color: "#10b981",
+      items: [
+        {
+          q: "Jelaskan regulasi ketenagakerjaan yang Anda kuasai.",
+          a: `"Regulasi yang selalu saya jadikan acuan dalam pekerjaan HR:\n\n📌 UU No. 13/2003 tentang Ketenagakerjaan — fondasi utama hubungan industrial\n📌 UU Cipta Kerja No. 11/2020 + turunannya:\n   • PP 35/2021 — PKWT (maks 5 tahun), alih daya, waktu kerja\n   • PP 36/2021 — Pengupahan\n   • PP 37/2021 — Jaminan sosial/pesangon\n📌 BPJS: UU 40/2004 (SJSN) + UU 24/2011\n📌 PPh 21: PMK 168/2023 (metode TER yang berlaku sejak 2024)\n\nDalam praktik di Prisha Kreasi, saya terapkan regulasi ini dalam:\n• Pembuatan dan monitoring kontrak PKWT\n• Administrasi BPJS (pendaftaran, mutasi, pelaporan)\n• Dokumentasi SP sesuai prosedur yang compliant\n• Pengelolaan waktu kerja dan lembur sesuai ketentuan"`
+        },
+        {
+          q: "Tools HR apa yang sudah Anda gunakan?",
+          a: `"Saya familiar dengan ekosistem tools HR yang cukup beragam:\n\nHRIS & ATS:\n• Talenta.co dan GreatDay HR (basic-intermediate)\n• Greenhouse dan Workable (familiar sebagai ATS)\n• Familiar dengan interface Workday dan SAP SuccessFactors\n\nProductivity & Tracking:\n• Microsoft Office & Google Workspace — daily use\n• Notion & Trello — untuk recruitment pipeline dan project tracking\n• Lark & Slack — komunikasi tim\n\nL&D Tools:\n• TalentLMS dan Cornerstone (basic)\n• Leapsome dan 15Five (familiar untuk performance tracking)\n• Canva — untuk materi training dan employer branding\n\nAssessment:\n• Google Forms/Typeform — screening awal\n• Zoom/Google Meet — interview virtual\n\nSaya juga terbiasa membangun sistem tracking manual di Excel/Google Sheets ketika tools formal belum tersedia — yang mengajarkan saya pemahaman mendalam tentang data HR dari ground up."`
+        },
+        {
+          q: "Rumus Excel apa yang Anda gunakan dalam pekerjaan HR sehari-hari?",
+          a: `"Beberapa rumus yang paling sering saya gunakan:\n\n📊 DATABASE KARYAWAN:\n=VLOOKUP / XLOOKUP — mencari data karyawan berdasar NIK\n=IF / IFS — menentukan status (aktif/resign/kontrak habis)\n=COUNTIF / COUNTIFS — menghitung jumlah per departemen, status, dsb\n\n📅 MASA KERJA & TANGGAL:\n=DATEDIF(tgl_masuk, TODAY(), 'Y') — menghitung masa kerja\n=EDATE — menghitung jatuh tempo kontrak PKWT\n=NETWORKDAYS — menghitung hari kerja aktif\n\n📋 RECRUITMENT TRACKING:\n=SUMIFS — rekap jumlah hire per periode per departemen\n=PIVOT TABLE — analisis recruitment funnel dan turn over\n=CONDITIONAL FORMATTING — highlight kandidat prioritas atau kontrak mendekati habis\n\n=IFERROR — menghindari error display di laporan\n\nSaya juga terbiasa membuat dashboard sederhana untuk monitoring headcount dan status rekrutmen yang bisa dibaca oleh non-HR stakeholder."`
+        },
+        {
+          q: "Apa yang Anda ketahui tentang Manpower Planning?",
+          a: `"Manpower Planning adalah proses memastikan organisasi memiliki SDM yang tepat — dalam jumlah, kualitas, dan waktu yang tepat — untuk mencapai tujuan bisnis.\n\nDalam praktik:\n1. Analisis kondisi existing: headcount aktif, distribusi skill, turnover rate per departemen\n2. Proyeksi kebutuhan: berdasarkan business plan, ekspansi, atau pergantian alami\n3. Gap analysis: departemen mana yang understaffed/overstaffed?\n4. Action plan: rekrutmen, internal mobility, atau training untuk upskilling\n5. Monitoring: apakah workforce alignment terjaga?\n\nDi Prisha Kreasi, saya berkolaborasi langsung dengan hiring manager untuk workforce planning di lingkungan produksi yang demand-nya sangat fluktuatif — ini mengajarkan saya pentingnya memiliki contingency plan dan talent pipeline yang aktif."`
+        }
+      ]
+    },
+    {
+      id: "gaji",
+      label: "Ekspektasi Gaji",
+      icon: "💰",
+      color: "#f472b6",
+      items: [
+        {
+          q: "Berapa ekspektasi gaji Anda?",
+          a: `STRATEGI PURI:\nDengan background Cum Laude, 3+ tahun pengalaman multi-industri, sertifikasi HR Lite Academy, dan English C1, posisikan diri di range yang kompetitif.\n\nTemplate Jawaban:\n"Berdasarkan riset saya terhadap standar industri untuk posisi HR Staff/Talent Acquisition dengan pengalaman 3+ tahun di area [Jakarta/kota tujuan], ekspektasi saya berada di kisaran Rp 6.000.000 – Rp 9.000.000, tergantung pada scope tanggung jawab dan struktur benefit yang ditawarkan.\n\nNamun saya sangat terbuka untuk mendiskusikan angka yang sesuai dengan kebijakan kompensasi perusahaan — karena bagi saya, opportunity untuk berkontribusi dan berkembang di lingkungan yang tepat sama pentingnya dengan kompensasi."\n\nRange Referensi (2025):\n• HR Staff / Rekrutmen Staff: Rp 5–8jt\n• Talent Acquisition: Rp 6–10jt\n• L&D / People Development: Rp 6–10jt\n• MT HR: ikuti program perusahaan (biasanya Rp 5–8jt + benefit)`,
+          tip: "Jangan sebut angka di bawah yang kamu ekspektasikan karena takut tidak lolos. Research dulu di Glassdoor, LinkedIn Salary, atau tanya komunitas HR Indonesia."
+        },
+        {
+          q: "Gaji terakhir Anda berapa?",
+          a: `"Gaji saya di posisi terakhir berada di kisaran [angka], namun saya tengah mencari peluang yang lebih selaras dengan kontribusi dan scope tanggung jawab yang akan saya emban — khususnya di bidang yang memungkinkan saya mengintegrasikan keahlian psikologi, rekrutmen, dan people development secara lebih strategis."\n\n⚠️ Catatan: Anda tidak wajib menyebutkan angka spesifik. Jika didesak, berikan range atau alihkan ke diskusi tentang ekspektasi ke depan.`
+        }
+      ]
+    },
+    {
+      id: "kelebihan",
+      label: "Kelebihan, Kekurangan & Lainnya",
+      icon: "🌟",
+      color: "#a78bfa",
+      items: [
+        {
+          q: "Apa kelebihan Anda yang paling relevan dengan posisi HR ini?",
+          a: `"Saya memiliki 3 kelebihan utama yang saya rasa paling relevan:\n\n1. PEOPLE-READING SKILL dari latar belakang psikologi: Saya terlatih untuk memahami perilaku, motivasi, dan pola pikir manusia — ini membuat saya lebih efektif dalam interview assessment, mendeteksi cultural fit, dan mengelola employee relations.\n\n2. DATA-DRIVEN APPROACH: Saya percaya HR harus bisa berbicara dalam bahasa angka. Saya terbiasa membangun sistem tracking, membuat laporan HR, dan menggunakan data untuk mendukung keputusan rekrutmen dan development.\n\n3. ADAPTABILITAS & MULTI-CONTEXT EXPERIENCE: Pengalaman saya lintas industri (manufaktur, retail, BPO, people development) membuat saya cepat memahami konteks bisnis yang berbeda dan menyesuaikan pendekatan HR-nya."`,
+          tip: "Pilih 2–3 kelebihan yang langsung terhubung dengan kebutuhan role. Jangan sebut terlalu banyak — terkesan tidak fokus."
+        },
+        {
+          q: "Apa kekurangan Anda?",
+          a: `"Saya cenderung terlalu invested dalam setiap kasus atau klien — saya ingin semua orang mendapatkan hasil terbaik, yang kadang membuat saya menghabiskan waktu lebih dari yang diperlukan untuk satu situasi.\n\nSaya sedang aktif memperbaiki ini dengan:\n• Menetapkan SLA (Service Level Agreement) internal untuk setiap task\n• Belajar membedakan situasi yang membutuhkan deep dive vs quick resolution\n• Menggunakan sistem prioritas yang lebih terstruktur\n\nDengan pendekatan ini, saya masih bisa memberikan kualitas yang tinggi tanpa mengorbankan efisiensi keseluruhan."`,
+          tip: "Kekurangan yang baik adalah yang NYATA tapi sedang dalam proses perbaikan — bukan yang dibuat-buat atau justru kelebihan yang disamarkan."
+        },
+        {
+          q: "Mengapa ada gap di CV Anda / Mengapa Anda pernah berpindah industri?",
+          a: `"Perjalanan karir saya memang tidak linear, tapi setiap transisi punya tujuan yang disengaja.\n\nPengalaman di Teleperformance, misalnya, saya ambil untuk memperkuat kemampuan komunikasi lintas budaya dan high-volume interaction management — yang secara langsung memperkaya cara saya berinteraksi dengan kandidat dalam proses rekrutmen.\n\nFreelance people development di Taraxacum.me saya jalankan paralel karena saya ingin terus mengembangkan sisi L&D dan coaching — area yang saya yakini akan semakin krusial di masa depan HR.\n\nSemua pengalaman ini saya lihat sebagai investment, bukan distraksi — dan mereka membuat saya menjadi HR professional yang lebih well-rounded."`
+        },
+        {
+          q: "Pertanyaan apa yang ingin Anda tanyakan kepada kami?",
+          a: `Pertanyaan cerdas untuk kamu tanyakan:\n\n🎯 Tentang Role:\n• "Apa tantangan HR terbesar yang sedang dihadapi tim saat ini, dan bagaimana posisi ini diharapkan berkontribusi dalam menanganinya?"\n• "Bagaimana kesuksesan diukur untuk posisi ini dalam 3–6 bulan pertama?"\n\n🏢 Tentang Tim & Culture:\n• "Bagaimana struktur tim HR di sini — apakah ada spesialisasi atau lebih ke HR generalist?"\n• "Apa yang paling dihargai dari seorang HR professional di perusahaan ini?"\n\n📈 Tentang Pengembangan:\n• "Apakah ada peluang untuk berkembang ke arah L&D atau HR Business Partner ke depannya?"\n• "Bagaimana perusahaan mendukung pengembangan kompetensi tim HR-nya?"\n\n⚠️ HINDARI: Gaji di interview pertama, benefit, atau cuti — simpan untuk offer stage.`
+        }
+      ]
+    },
+    {
+      id: "psikologi",
+      label: "Nilai Tambah Latar Belakang Psikologi",
+      icon: "🧠",
+      color: "#fb923c",
+      items: [
+        {
+          q: "Bagaimana latar belakang psikologi Anda relevan dengan posisi HR?",
+          a: `"Latar belakang psikologi memberikan saya keunggulan kompetitif yang jarang dimiliki HR staff biasa:\n\n🔬 ASSESSMENT SKILLS: Saya memahami prinsip-prinsip psychological assessment — bagaimana menginterpretasi hasil psikotes, mendeteksi bias dalam wawancara, dan mengevaluasi kandidat secara lebih holistik. Tesis saya tentang intervensi pada survivor NSSI bahkan mengajarkan saya pentingnya pendekatan yang sensitif dan terstruktur dalam situasi kritis.\n\n🤝 COUNSELING APPROACH: Pengalaman sebagai peer counselor dan people development facilitator membuat saya terlatih dalam active listening, empathic communication, dan behavioral observation — yang sangat berguna dalam employee relations dan exit interview.\n\n📊 RESEARCH MINDSET: Psikologi mengajarkan saya untuk berbasis data dan evidence, bukan asumsi. Ini tercermin dalam cara saya membangun sistem tracking dan membuat keputusan HR yang bisa dipertanggungjawabkan.\n\n🧩 BEHAVIORAL UNDERSTANDING: Saya bisa membaca pola perilaku, motivasi, dan potensi seseorang — skill yang langsung applicable untuk talent identification dan succession planning."`
+        },
+        {
+          q: "Apa itu interpretasi HR dan bagaimana Anda melakukannya?",
+          a: `"Interpretasi HR adalah kemampuan membaca sinyal di balik data dan situasi — bukan hanya memproses informasi, tapi memahami maknanya.\n\nContoh konkret dari pengalaman saya:\n\n📋 DALAM REKRUTMEN:\n• Kandidat dengan riwayat job-hopping 6 bulan sekali — saya tidak langsung reject, tapi explore: apakah ini pola yang disengaja (growth seeker) atau red flag (poor fit)?\n• Jawaban yang terlalu perfect dan scripted — saya adjust pertanyaan menjadi lebih situasional dan spesifik untuk mendapat respon yang lebih autentik\n• Perubahan bahasa tubuh saat pertanyaan tertentu — saya catat dan explore lebih dalam\n\n👥 DALAM EMPLOYEE RELATIONS:\n• Performa karyawan turun tiba-tiba — apakah burnout, masalah keluarga, konflik dengan rekan, atau ketidakpuasan terhadap peran?\n• Tingginya absensi di satu departemen — apakah simtom dari leadership issue atau workload yang tidak realistis?\n\nBackground psikologi dan konseling saya sangat membantu dalam membaca lapisan kedua dari setiap situasi HR."`
+        }
+      ]
+    }
+  ]
+};
+ 
+const dataEN = {
+  lang: "EN",
+  categories: [
+    {
+      id: "intro",
+      label: "Introduction & Motivation",
+      icon: "👤",
+      color: "#e879f9",
+      items: [
+        {
+          q: "Tell me about yourself.",
+          a: `"I'm a Psychology graduate with practical experience in Human Resources, Talent Acquisition, and People Development. I'm accustomed to handling the end-to-end recruitment process, from sourcing and screening to onboarding, contributing to over 20 hires per year while improving data tracking accuracy by up to 25%. I also run freelance people development initiatives through Taraxacum.me, with an 85%+ client goal completion rate. I believe effective HR is a combination of data and empathy — and that's an approach I've always carried with me. I'm currently looking for opportunities to contribute more deeply in a more structured and impactful environment."`,
+          tip: "Keep it under 2 minutes. Lead with what makes you distinct — your psychology + HR combination is a genuine differentiator."
+        },
+        {
+          q: "Why did you choose a career in HR?",
+          a: `"My interest in HR stems directly from my academic foundation in Industrial & Organizational Psychology. I came to realize that every HR decision — from who gets hired to how employees are developed — has a real and lasting impact on people's lives and organizational health.\n\nMy work as a People Development Facilitator deepened this conviction. Watching clients achieve clarity in their careers or break through personal limitations confirmed that people-focused work is where I create the most value.\n\nOn the recruitment side, I genuinely enjoy the challenge of matching the right person to the right role — not just on skills, but on values, potential, and cultural fit. HR, for me, is not just administrative — it's strategic."`
+        },
+        {
+          q: "Why are you interested in this position and company?",
+          a: `Customizable Template:\n\n"I'm drawn to this role because it aligns with the career trajectory I've been building in [recruitment/people development/HR generalist]. I want to bring my end-to-end recruitment and people development experience into a more structured organizational environment.\n\nWhat specifically attracts me to [Company Name] is [RESEARCH FIRST: mention 1–2 specific things — their culture, industry relevance, HR programs, mission, or recent news]. I believe my cross-industry experience in manufacturing HR (Prisha Kreasi) and individual people development (Taraxacum.me) gives me a unique perspective that can add real value to your HR team."`,
+          tip: "Always research the company before the interview. Check their website, LinkedIn, Glassdoor, and recent news."
+        },
+        {
+          q: "Where do you see yourself in 5 years?",
+          a: `"In 5 years, I aspire to grow into an HR Business Partner or People Development Specialist role — someone who bridges business strategy with people strategy.\n\nI'm also planning to deepen my credentials through certifications like CHRP or PHRi. I'm particularly interested in developing expertise in talent management, learning design, and people analytics — areas that I believe will be increasingly critical as organizations scale.\n\nI see [Company Name] as the right environment to achieve these milestones because [specific reason]."`
+        }
+      ]
+    },
+    {
+      id: "experience",
+      label: "Relevant Experience",
+      icon: "💼",
+      color: "#38bdf8",
+      items: [
+        {
+          q: "Walk me through your recruitment experience.",
+          a: `"My strongest recruitment experience is from Prisha Kreasi (garment manufacturing), where I managed end-to-end recruitment — talent sourcing, candidate screening, interview coordination, and onboarding — for nearly 4 years.\n\nKey achievements:\n• Contributed to 20+ successful hires annually in a high-volume, fast-paced production environment\n• Improved candidate database and HR documentation accuracy by 25%\n• Ensured 100% documentation completeness during onboarding\n\nPreviously at Akira Ltd., I managed full-cycle recruitment for 7–10 employees per cycle and reduced time-to-hire by 20% through optimized screening and communication processes.\n\nMy psychology background is a genuine asset in interviews — I apply behavioral assessment principles to evaluate candidates more holistically beyond just their stated experience."`
+        },
+        {
+          q: "Describe your people development experience.",
+          a: `"Beyond formal HR roles, I've been running an independent people development practice — Taraxacum.me — since 2021, managing 10–15 active clients monthly with coaching sessions, Individual Development Plans (IDPs), and psychoeducation programs.\n\nOutcomes:\n• 85%+ client goal completion rate\n• 30% improvement in client progress visibility through tracking systems I designed\n• Consistent positive feedback on improved self-awareness and career clarity\n\nThis experience taught me how to design person-centered development programs, measure their effectiveness, and iterate based on qualitative and quantitative data — directly transferable to corporate L&D and talent management contexts."`
+        },
+        {
+          q: "What is your biggest professional achievement?",
+          a: `Using STAR Method:\n\n"My proudest achievement was restructuring the recruitment process at Akira Ltd.\n\nSITUATION: The hiring process was slow and unstructured, with many candidates dropping off mid-process due to poor follow-through and inconsistent screening.\n\nTASK: I was responsible for improving hiring flow and hire quality.\n\nACTION: I rebuilt the candidate tracking system in structured spreadsheets, standardized behavioral-based interview questions, and improved candidate communication protocols.\n\nRESULT: Time-to-hire dropped by 20%, new hire retention improved, and candidate database accuracy increased by 25% — providing much clearer insight for future workforce planning."`
+        },
+        {
+          q: "Tell me about your most challenging experience.",
+          a: `STAR + Lesson Learned:\n\n"One of my most challenging situations was during peak production season at Prisha Kreasi, when we urgently needed 8–10 operators within under 2 weeks to fulfill incoming orders.\n\nSITUATION: The existing talent pool was limited and time pressure was intense.\n\nACTION: I proactively expanded sourcing channels — coordinating with local communities, activating employee referrals, and targeting platform postings more precisely. I also tightened the screening criteria by clearly separating must-haves from nice-to-haves.\n\nRESULT: The headcount target was met in 10 days without compromising quality.\n\nLESSON: I learned the critical importance of maintaining an active talent pipeline even outside peak periods. I subsequently began building a proactive candidate database that reduced future reactive hiring pressure."`,
+          tip: "Always end with a concrete lesson — this signals maturity and growth mindset."
+        }
+      ]
+    },
+    {
+      id: "behavioral",
+      label: "Behavioral & Situational",
+      icon: "⚡",
+      color: "#f59e0b",
+      items: [
+        {
+          q: "How do you handle a problematic employee?",
+          a: `"My approach is always empathy first, process second — but both must work in parallel.\n\nMy steps:\n1. LISTEN FIRST: I'll initiate a private, non-threatening 1-on-1 conversation to understand the root cause — is it personal, relational, or systemic?\n2. OBJECTIVE DOCUMENTATION: Ensure I have concrete data, not just perceptions. This protects both parties.\n3. INFORMAL COACHING: If it's a first occurrence or a performance dip, I'll attempt a coaching approach with a clear, measurable improvement plan.\n4. FORMAL PROCESS: If there's no improvement, I'll initiate the formal SP (warning letter) process aligned with company policy — fully documented at each stage.\n5. ESCALATION: Involve senior management and legal if the situation exceeds HR's scope.\n\nMy psychology and counseling background means I don't react from assumptions — I respond from structured observation and dialogue."`
+        },
+        {
+          q: "How do you manage multiple priorities with tight deadlines?",
+          a: `"I'm well-experienced with high-volume environments — at Teleperformance I handled 80–120+ daily interactions while maintaining documentation, and at Prisha I managed high-volume recruitment parallel to HR admin.\n\nMy system:\n1. IMPACT-BASED PRIORITIZATION: Anything touching compliance and employee welfare (payroll, BPJS) is non-negotiable and non-deferrable\n2. TRACKING TOOLS: I use Notion/Trello for task management and Google Sheets for recruitment pipeline tracking\n3. PROACTIVE COMMUNICATION: If a deadline needs adjustment, I communicate early — never when it's already missed\n4. TEMPLATES & SOPs: I invest time upfront to build standard templates so repeated processes are executed faster\n\nEfficiency, in my experience, is not about working faster — it's about building better systems."`,
+          tip: "Mention specific tools — it signals you're operationally capable, not just theoretically aware."
+        },
+        {
+          q: "What would you do if asked to hire someone you feel is underqualified?",
+          a: `"I'd use data — not opinion — as the basis for the conversation.\n\n1. Document the assessment results objectively: psychometric scores, interview evaluation, gap analysis against the job requirements\n2. Present professionally to the hiring manager: 'Based on the assessment, there's a gap in [specific area] which may impact [specific risk]'\n3. Offer alternatives: a stricter probationary plan, an intensive onboarding design, or reconsideration of other qualified candidates\n4. If the manager proceeds, I commit to the decision fully and focus on building a robust onboarding and development plan to maximize the candidate's success\n\nDocumentation is maintained throughout to protect all parties."`
+        }
+      ]
+    },
+    {
+      id: "technical",
+      label: "Technical HR Knowledge",
+      icon: "📚",
+      color: "#10b981",
+      items: [
+        {
+          q: "Which Indonesian labor regulations are you familiar with?",
+          a: `"The key regulations I reference in HR practice:\n\n📌 Law No. 13/2003 on Manpower — the foundational labor law\n📌 Job Creation Law No. 11/2020 (Omnibus Law) + its derivatives:\n   • PP 35/2021 — Fixed-term employment (max 5 years), outsourcing, working hours\n   • PP 36/2021 — Wage regulation\n   • PP 37/2021 — Social security/severance\n📌 BPJS Laws: UU 40/2004 + UU 24/2011\n📌 PPh 21: PMK 168/2023 (TER method effective 2024)\n\nIn practice at Prisha Kreasi, I applied these in:\n• Drafting and monitoring PKWT (fixed-term) contracts\n• BPJS administration (registration, mutations, reporting)\n• Documenting warning letters (SP) in compliance with company regulations\n• Managing overtime and working hour records"`
+        },
+        {
+          q: "What HR tools and applications have you worked with?",
+          a: `"I've worked across a fairly broad HR tech stack:\n\nHRIS & ATS:\n• Talenta.co and GreatDay HR (basic-intermediate user)\n• Greenhouse and Workable (familiar as ATS platforms)\n• Workday and SAP SuccessFactors (interface-familiar)\n\nProductivity & Project Management:\n• Microsoft Office & Google Workspace — daily use\n• Notion & Trello — recruitment pipeline and project tracking\n• Lark & Slack — team communication\n\nL&D Tools:\n• TalentLMS and Cornerstone (basic user)\n• Leapsome and 15Five (familiar for performance tracking)\n• Canva — training materials and employer branding\n\nI've also built manual tracking systems in Excel/Google Sheets when formal tools weren't available — which gave me a strong ground-up understanding of HR data architecture and reporting needs."`
+        }
+      ]
+    },
+    {
+      id: "salary",
+      label: "Salary Expectations",
+      icon: "💰",
+      color: "#f472b6",
+      items: [
+        {
+          q: "What are your salary expectations?",
+          a: `PURI'S POSITIONING STRATEGY:\nWith a Cum Laude degree, 3+ years of multi-industry HR experience, HR Lite Academy certification, and C1-level English — position yourself confidently in a competitive range.\n\nAnswer Template:\n"Based on my research into market standards for HR Staff/Talent Acquisition roles with 3+ years of experience in [target city], my expectation is in the range of IDR 6,000,000 – IDR 9,000,000, depending on the scope of responsibilities and the overall benefits structure.\n\nThat said, I'm very open to discussing a figure that aligns with the company's compensation framework — because for me, the opportunity to contribute meaningfully and grow in the right environment is equally important."\n\nMarket Reference Ranges (2025):\n• HR Staff / Recruitment Staff: IDR 5–8M\n• Talent Acquisition: IDR 6–10M\n• L&D / People Development: IDR 6–10M\n• MT HR: typically program-structured (IDR 5–8M + benefits)`,
+          tip: "Never anchor below your actual expectation out of fear. Research current ranges on Glassdoor, LinkedIn Salary, or HR Indonesia communities first."
+        }
+      ]
+    },
+    {
+      id: "strengths",
+      label: "Strengths, Weaknesses & Others",
+      icon: "🌟",
+      color: "#a78bfa",
+      items: [
+        {
+          q: "What are your key strengths for this HR role?",
+          a: `"Three strengths I believe are most relevant to this role:\n\n1. PEOPLE-READING from a psychology foundation: I'm trained to understand behavior, motivation, and cognitive patterns — making me more effective in interview assessment, cultural fit evaluation, and employee relations management.\n\n2. DATA-DRIVEN MINDSET: I believe HR must speak the language of numbers. I'm comfortable building tracking systems, reporting HR metrics, and using data to support recruitment and development decisions.\n\n3. CROSS-INDUSTRY ADAPTABILITY: My experience across manufacturing, retail, BPO, and people development means I quickly understand different business contexts and adapt my HR approach accordingly — making me effective across diverse organizational environments."`,
+          tip: "Choose 2–3 strengths that directly map to the role requirements. Specificity beats breadth."
+        },
+        {
+          q: "What is your biggest weakness?",
+          a: `"I tend to become deeply invested in each case or client — I genuinely want to see the best outcome for everyone, which can sometimes lead me to spend more time on a single situation than is optimal.\n\nI've been actively working on this by:\n• Setting internal SLAs (Service Level Agreements) for each task type\n• Developing clearer frameworks for when to go deep vs. when to escalate or resolve quickly\n• Using structured prioritization systems to manage my time more efficiently\n\nThis has allowed me to maintain quality without sacrificing overall throughput."`,
+          tip: "A strong weakness answer is genuine, shows self-awareness, and demonstrates an active improvement plan."
+        },
+        {
+          q: "How does your psychology background add value to HR?",
+          a: `"My psychology background gives me a competitive edge in several dimensions:\n\n🔬 ASSESSMENT LITERACY: I understand the principles behind psychological assessment — how to interpret psychometric results, identify interviewer bias, and evaluate candidates holistically beyond what's on their CV.\n\n🤝 COUNSELING APPROACH: Training in active listening, empathic communication, and behavioral observation (through peer counseling and therapy internships) makes me particularly effective in employee relations, coaching conversations, and exit interviews.\n\n📊 RESEARCH MINDSET: Psychology trained me to be evidence-based rather than assumption-based — reflected in how I build HR systems and justify HR decisions with data.\n\n🧩 BEHAVIORAL INSIGHT: I can identify behavioral patterns, motivational drivers, and development potential — directly applicable to talent identification, succession planning, and people analytics."`
+        },
+        {
+          q: "What questions do you have for us?",
+          a: `Smart questions to ask:\n\n🎯 About the Role:\n• "What does success look like in the first 90 days for this position?"\n• "What's the most pressing HR challenge this team is currently navigating, and how does this role contribute to solving it?"\n\n🏢 About the Team & Culture:\n• "How is the HR team structured here — is it more generalist or specialized?"\n• "What qualities do you most value in an HR professional at this company?"\n\n📈 About Growth:\n• "Are there opportunities to develop toward an L&D or HR Business Partner path from this role?"\n• "How does the company support continuous learning and development for HR team members?"\n\n⚠️ AVOID: Asking about salary, benefits, or time off in the first interview — save those for the offer stage.`
+        }
+      ]
+    }
+  ]
+};
+ 
+export default function PuriHRGuide() {
+  const [lang, setLang] = useState("ID");
+  const data = lang === "ID" ? dataID : dataEN;
+  const [activeCategory, setActiveCategory] = useState(data.categories[0].id);
+  const [openItems, setOpenItems] = useState({});
+  const [search, setSearch] = useState("");
+ 
+  const toggleItem = (id) => setOpenItems(prev => ({ ...prev, [id]: !prev[id] }));
+ 
+  const currentCat = data.categories.find(c => c.id === activeCategory) || data.categories[0];
+ 
+  const filteredItems = search.trim()
+    ? data.categories.flatMap(cat =>
+        cat.items
+          .filter(item =>
+            item.q.toLowerCase().includes(search.toLowerCase()) ||
+            item.a.toLowerCase().includes(search.toLowerCase())
+          )
+          .map(item => ({ ...item, catLabel: cat.label, catColor: cat.color }))
+      )
+    : null;
+ 
+  const switchLang = (l) => {
+    setLang(l);
+    setActiveCategory(l === "ID" ? dataID.categories[0].id : dataEN.categories[0].id);
+    setSearch("");
+    setOpenItems({});
+  };
+ 
+  return (
+    <div style={{
+      fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
+      minHeight: "100vh",
+      background: "#f5f3ef",
+      color: "#1a1a2e",
+    }}>
+      {/* Header */}
+      <div style={{
+        background: "linear-gradient(135deg, #4f2d8a 0%, #7c3aed 60%, #a855f7 100%)",
+        borderBottom: "none",
+        padding: "28px 24px 22px",
+      }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
+          {/* Name badge */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
+            <div>
+              <div style={{
+                fontSize: "11px", letterSpacing: "3px", textTransform: "uppercase",
+                color: "rgba(255,255,255,0.75)", fontFamily: "monospace", marginBottom: "6px"
+              }}>
+                PERSONALIZED INTERVIEW PREPARATION KIT
+              </div>
+              <h1 style={{
+                margin: 0, fontSize: "clamp(22px, 3.5vw, 32px)", fontWeight: "700",
+                color: "#ffffff", letterSpacing: "-0.3px"
+              }}>
+                Rr. Marietadhiyan Puri Firdausi
+              </h1>
+              <div style={{ color: "rgba(255,255,255,0.8)", fontSize: "14px", marginTop: "4px" }}>
+                Psychology Graduate · HR & Talent Acquisition · People Development Facilitator
+              </div>
+            </div>
+ 
+            {/* Language Toggle */}
+            <div style={{
+              display: "flex", background: "#161b22", borderRadius: "10px",
+              border: "1px solid #30363d", overflow: "hidden"
+            }}>
+              {["ID", "EN"].map(l => (
+                <button key={l} onClick={() => switchLang(l)} style={{
+                  padding: "8px 20px", border: "none", cursor: "pointer", fontSize: "13px",
+                  fontWeight: "600", fontFamily: "inherit", transition: "all 0.2s",
+                  background: lang === l ? "#8b5cf6" : "transparent",
+                  color: lang === l ? "#fff" : "#8b949e",
+                }}>
+                  {l === "ID" ? "🇮🇩 Bahasa" : "🇺🇸 English"}
+                </button>
+              ))}
+            </div>
+          </div>
+ 
+          {/* Stats row */}
+          <div style={{ display: "flex", gap: "16px", marginTop: "16px", flexWrap: "wrap" }}>
+            {[
+              { label: "Pengalaman HR", val: "3+ Tahun" },
+              { label: "GPA", val: "3.78 Cum Laude" },
+              { label: "Hires Kontribusi", val: "20+ /Tahun" },
+              { label: "English Level", val: "C1 Advanced" },
+              { label: "Sertifikasi", val: "HR Lite Academy" },
+            ].map((s, i) => (
+              <div key={i} style={{
+                background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)",
+                borderRadius: "8px", padding: "6px 12px", fontSize: "12px"
+              }}>
+                <div style={{ color: "rgba(255,255,255,0.7)", marginBottom: "1px" }}>{s.label}</div>
+                <div style={{ color: "#ffffff", fontWeight: "700" }}>{s.val}</div>
+              </div>
+            ))}
+          </div>
+ 
+          {/* Search */}
+          <div style={{ marginTop: "16px" }}>
+            <input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder={lang === "ID" ? "🔍  Cari pertanyaan atau topik..." : "🔍  Search questions or topics..."}
+              style={{
+                width: "100%", maxWidth: "450px", padding: "10px 18px",
+                borderRadius: "50px", border: "1px solid rgba(255,255,255,0.4)",
+                background: "rgba(255,255,255,0.2)", color: "#ffffff",
+                fontSize: "14px", outline: "none", boxSizing: "border-box",
+                fontFamily: "inherit"
+              }}
+            />
+          </div>
+        </div>
+      </div>
+ 
+      {/* Body */}
+      <div style={{ display: "flex", maxWidth: "1100px", margin: "0 auto", padding: "20px 16px", gap: "20px" }}>
+ 
+        {/* Sidebar */}
+        {!search && (
+          <div style={{ width: "210px", flexShrink: 0 }}>
+            <div style={{
+              background: "#ffffff", borderRadius: "12px",
+              border: "1px solid #e5e7eb", overflow: "hidden",
+              position: "sticky", top: "16px",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.07)"
+            }}>
+              {data.categories.map(cat => (
+                <button key={cat.id} onClick={() => setActiveCategory(cat.id)} style={{
+                  display: "block", width: "100%", padding: "12px 16px",
+                  textAlign: "left", background: activeCategory === cat.id ? `${cat.color}18` : "transparent",
+                  border: "none", borderLeft: activeCategory === cat.id ? `3px solid ${cat.color}` : "3px solid transparent",
+                  color: activeCategory === cat.id ? "#1a1a2e" : "#6b7280",
+                  cursor: "pointer", fontSize: "13px", fontFamily: "inherit",
+                  transition: "all 0.15s", lineHeight: "1.4", fontWeight: activeCategory === cat.id ? "600" : "400"
+                }}>
+                  <span style={{ marginRight: "7px" }}>{cat.icon}</span>
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+ 
+        {/* Main */}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          {search && filteredItems ? (
+            <div>
+              <div style={{ marginBottom: "14px", color: "#6b7280", fontSize: "14px" }}>
+                {filteredItems.length} {lang === "ID" ? "hasil" : "results"} — "<strong style={{ color: "#c4b5fd" }}>{search}</strong>"
+              </div>
+              {filteredItems.length === 0 ? (
+                <div style={{ textAlign: "center", padding: "40px", color: "#4b5563" }}>
+                  {lang === "ID" ? "Tidak ada hasil. Coba kata kunci lain." : "No results. Try a different keyword."}
+                </div>
+              ) : (
+                filteredItems.map((item, i) => (
+                  <QCard key={i} item={item} id={`s${i}`} open={openItems[`s${i}`]}
+                    toggle={() => toggleItem(`s${i}`)} color={item.catColor} badge={item.catLabel} />
+                ))
+              )}
+            </div>
+          ) : (
+            <div>
+              <div style={{
+                display: "flex", alignItems: "center", gap: "10px",
+                marginBottom: "18px", paddingBottom: "14px",
+                borderBottom: "1px solid #e5e7eb"
+              }}>
+                <span style={{ fontSize: "26px" }}>{currentCat.icon}</span>
+                <div>
+                  <h2 style={{ margin: 0, fontSize: "20px", color: "#1a1a2e", fontWeight: "700" }}>{currentCat.label}</h2>
+                  <div style={{ fontSize: "13px", color: "#9ca3af", marginTop: "2px" }}>
+                    {currentCat.items.length} {lang === "ID" ? "pertanyaan" : "questions"}
+                  </div>
+                </div>
+              </div>
+              {currentCat.items.map((item, i) => (
+                <QCard key={i} item={item} id={`${activeCategory}-${i}`}
+                  open={openItems[`${activeCategory}-${i}`]}
+                  toggle={() => toggleItem(`${activeCategory}-${i}`)}
+                  color={currentCat.color} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+ 
+      <div style={{
+        textAlign: "center", padding: "16px", color: "#d1d5db", fontSize: "12px",
+        borderTop: "1px solid #e5e7eb", background: "#f5f3ef"
+      }}>
+        Puri Firdausi · HR Interview Mastery Kit · Personalized based on CV
+      </div>
+    </div>
+  );
+}
+ 
+function QCard({ item, id, open, toggle, color, badge }) {
+  return (
+    <div style={{
+      background: "#ffffff", borderRadius: "12px",
+      border: `1px solid ${open ? color + "80" : "#e5e7eb"}`,
+      marginBottom: "12px", overflow: "hidden", transition: "border-color 0.2s",
+      boxShadow: open ? `0 2px 16px ${color}20` : "0 1px 4px rgba(0,0,0,0.06)"
+    }}>
+      <button onClick={toggle} style={{
+        width: "100%", padding: "17px 20px", background: "transparent",
+        border: "none", textAlign: "left", cursor: "pointer",
+        display: "flex", justifyContent: "space-between",
+        alignItems: "flex-start", gap: "12px", color: "#1a1a2e", fontFamily: "inherit"
+      }}>
+        <div style={{ flex: 1 }}>
+          {badge && (
+            <span style={{
+              fontSize: "11px", background: color + "18", color: color,
+              border: `1px solid ${color}55`, padding: "2px 10px",
+              borderRadius: "20px", marginBottom: "7px", display: "inline-block", fontWeight: "600"
+            }}>{badge}</span>
+          )}
+          <div style={{ fontSize: "15px", fontWeight: "600", lineHeight: "1.5", color: open ? "#1a1a2e" : "#374151" }}>
+            {item.q}
+          </div>
+        </div>
+        <div style={{
+          width: "26px", height: "26px", borderRadius: "50%", flexShrink: 0,
+          background: open ? color : "#f3f4f6",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          fontSize: "16px", transition: "all 0.2s", marginTop: "2px",
+          color: open ? "#fff" : "#9ca3af", fontWeight: "700"
+        }}>
+          {open ? "−" : "+"}
+        </div>
+      </button>
+ 
+      {open && (
+        <div style={{ padding: "0 20px 20px", borderTop: `1px solid ${color}30` }}>
+          <div style={{
+            background: "#f8f7ff", borderRadius: "10px", padding: "16px 18px",
+            marginTop: "13px", fontSize: "14px", lineHeight: "1.85",
+            color: "#374151", whiteSpace: "pre-line",
+            borderLeft: `4px solid ${color}`
+          }}>
+            {item.a}
+          </div>
+          {item.tip && (
+            <div style={{
+              marginTop: "10px", padding: "10px 14px",
+              background: "#fffbeb", border: "1px solid #fde68a",
+              borderRadius: "8px", fontSize: "13px", color: "#92400e", lineHeight: "1.6"
+            }}>
+              💡 <strong>Pro Tip:</strong> {item.tip}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+ 
